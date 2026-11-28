@@ -107,8 +107,7 @@ namespace amet {
                     disc[vid] = low[vid] = timer++;
                     edge_stack.push({uid, vid});
                     
-                    auto next_vertex = *graph::find_vertex(g, vid);
-                    auto vid_edges = graph::views::incidence(g, next_vertex);
+                    auto vid_edges = graph::views::incidence(g, vid);
                     
                     dfs_stack.push(dfs_frame{
                         .uid = vid,

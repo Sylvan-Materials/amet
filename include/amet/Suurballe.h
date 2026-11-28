@@ -56,7 +56,7 @@ namespace amet{
             std::vector<edge_nct> p1_edges;
             vertex_t curr = target;
             while (curr != source && pred1[curr] != curr) {
-                auto edges_view = graph::adj_list::edges(g, pred1[curr]);
+                auto&& edges_view = graph::adj_list::edges(g, pred1[curr]);
                 auto it = std::ranges::find_if(edges_view, [curr, &g](const auto& edge_desc) {
                     return graph::target_id(g, edge_desc) == curr; 
                 });
@@ -118,7 +118,7 @@ namespace amet{
             std::vector<edge_nct> p2_edges;
             curr = target;
             while (curr != source && pred2[curr] != curr) {
-                    auto edges_view = graph::adj_list::edges(g, pred2[curr]);
+                    auto&& edges_view = graph::adj_list::edges(g, pred2[curr]);
                 auto it = std::ranges::find_if(edges_view, [curr, &g](const auto& edge_desc) {
                     return graph::target_id(g, edge_desc) == curr; 
                 });

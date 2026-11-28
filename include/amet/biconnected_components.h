@@ -71,9 +71,10 @@ namespace amet {
             
             dfs_stack.push(dfs_frame{
                 .uid = start_id,
-                .edge_view = start_edges,
-                .it = start_edges.begin()
+                .edge_view = graph::views::incidence(g, start_id),
+                .it = {}
             });
+            dfs_stack.top().it = dfs_stack.top().edge_view.begin();
 
             while (!dfs_stack.empty()) {
                 auto& frame = dfs_stack.top();
@@ -111,9 +112,10 @@ namespace amet {
                     
                     dfs_stack.push(dfs_frame{
                         .uid = vid,
-                        .edge_view = vid_edges,
-                        .it = vid_edges.begin()
+                        .edge_view = graph::views::incidence(g, vid),
+                        .it = {}
                     });
+                    dfs_stack.top().it = dfs_stack.top().edge_view.begin();
                 } else if (parent.contains(uid) && parent[uid] == vid) {
                     continue; // Skip direct link back to DFS parent
                 } else {

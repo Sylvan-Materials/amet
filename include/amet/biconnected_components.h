@@ -37,8 +37,8 @@ namespace amet {
         // DFS Frame tracking state explicitly without hiding under anonymous auto variables
         struct dfs_frame {
             vid_t uid;
-            decltype(graph::views::incidence(g, std::declval<graph::vertex_t<G>>())) edge_view;
-            typename decltype(graph::views::incidence(g, std::declval<graph::vertex_t<G>>()))::iterator it;
+            decltype(graph::views::incidence(g, std::declval<vid_t>())) edge_view;
+            typename decltype(graph::views::incidence(g, std::declval<vid_t>()))::iterator it;
         };
         
         std::stack<dfs_frame> dfs_stack;
@@ -67,7 +67,7 @@ namespace amet {
             if (disc[start_id] != UNVISITED) continue;
 
             disc[start_id] = low[start_id] = timer++;
-            auto start_edges = graph::views::incidence(g, start_vertex);
+            auto start_edges = graph::views::incidence(g, start_id);
             
             dfs_stack.push(dfs_frame{
                 .uid = start_id,
